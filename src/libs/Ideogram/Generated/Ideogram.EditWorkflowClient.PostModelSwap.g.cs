@@ -156,11 +156,13 @@ namespace Ideogram
                             if (request.SourceAssetIdentifier != default)
                             {
 
+                                var __contentSourceAssetIdentifier = new global::System.Net.Http.StringContent((request.SourceAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentSourceAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.SourceAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentSourceAssetIdentifier,
                                     name: "\"source_asset_identifier\"");
-
                             }
+
                             if (request.SourceImage != default)
                             {
 

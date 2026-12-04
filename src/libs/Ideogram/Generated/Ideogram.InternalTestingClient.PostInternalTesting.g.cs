@@ -172,11 +172,13 @@ namespace Ideogram
                             if (request.XPosition != default)
                             {
 
+                                var __contentXPosition = new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.XPosition, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty);
+                                __contentXPosition.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.XPosition, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    content: __contentXPosition,
                                     name: "\"x_position\"");
-
                             }
+
                             if (request.ImageFile != default)
                             {
 
@@ -264,27 +266,33 @@ namespace Ideogram
                             if (request.SomeText != default)
                             {
 
+                                var __contentSomeText = new global::System.Net.Http.StringContent(request.SomeText ?? string.Empty);
+                                __contentSomeText.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.SomeText ?? string.Empty),
+                                    content: __contentSomeText,
                                     name: "\"some_text\"");
-
                             }
+
                             if (request.NestedObject != default)
                             {
 
+                                var __contentNestedObject = new global::System.Net.Http.StringContent((request.NestedObject!).ToJson(JsonSerializerContext));
+                                __contentNestedObject.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.NestedObject.ToJson(JsonSerializerContext)),
+                                    content: __contentNestedObject,
                                     name: "\"nested_object\"");
-
                             }
+
                             if (request.NestedObjectRequiredFields != default)
                             {
 
+                                var __contentNestedObjectRequiredFields = new global::System.Net.Http.StringContent((request.NestedObjectRequiredFields!).ToJson(JsonSerializerContext));
+                                __contentNestedObjectRequiredFields.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.NestedObjectRequiredFields.ToJson(JsonSerializerContext)),
+                                    content: __contentNestedObjectRequiredFields,
                                     name: "\"nested_object_required_fields\"");
-
                             }
+
                             if (request.DateTypeField != default)
                             {
 

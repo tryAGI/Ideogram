@@ -156,11 +156,13 @@ namespace Ideogram
                             if (request.JsonPrompt != default)
                             {
 
+                                var __contentJsonPrompt = new global::System.Net.Http.StringContent((request.JsonPrompt!).ToJson(JsonSerializerContext));
+                                __contentJsonPrompt.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.JsonPrompt.ToJson(JsonSerializerContext)),
+                                    content: __contentJsonPrompt,
                                     name: "\"json_prompt\"");
-
                             }
+
                             if (request.Seed != default)
                             {
 

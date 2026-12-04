@@ -225,8 +225,10 @@ namespace Ideogram
                                 __contentMask.Headers.ContentDisposition.FileNameStar = null;
                             }
 
+                            var __contentPrompt = new global::System.Net.Http.StringContent(request.Prompt ?? string.Empty);
+                            __contentPrompt.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Prompt ?? string.Empty),
+                                content: __contentPrompt,
                                 name: "\"prompt\"");
 
                             __httpRequestContent.Add(
@@ -260,11 +262,13 @@ namespace Ideogram
                             if (request.Seed != default)
                             {
 
+                                var __contentSeed = new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.Seed, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty);
+                                __contentSeed.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.Seed, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    content: __contentSeed,
                                     name: "\"seed\"");
-
                             }
+
                             if (request.StyleType != default)
                             {
 
@@ -1002,8 +1006,10 @@ namespace Ideogram
                                 __contentMask.Headers.ContentDisposition.FileNameStar = null;
                             }
 
+                            var __contentPrompt = new global::System.Net.Http.StringContent(request.Prompt ?? string.Empty);
+                            __contentPrompt.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Prompt ?? string.Empty),
+                                content: __contentPrompt,
                                 name: "\"prompt\"");
 
                             __httpRequestContent.Add(
@@ -1037,11 +1043,13 @@ namespace Ideogram
                             if (request.Seed != default)
                             {
 
+                                var __contentSeed = new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.Seed, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty);
+                                __contentSeed.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.Seed, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    content: __contentSeed,
                                     name: "\"seed\"");
-
                             }
+
                             if (request.StyleType != default)
                             {
 
@@ -1685,8 +1693,10 @@ namespace Ideogram
                                 __contentMask.Headers.ContentDisposition.FileNameStar = null;
                             }
 
+                            var __contentPrompt = new global::System.Net.Http.StringContent(request.Prompt ?? string.Empty);
+                            __contentPrompt.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.Prompt ?? string.Empty),
+                                content: __contentPrompt,
                                 name: "\"prompt\"");
 
                             __httpRequestContent.Add(
@@ -1720,11 +1730,13 @@ namespace Ideogram
                             if (request.Seed != default)
                             {
 
+                                var __contentSeed = new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.Seed, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty);
+                                __contentSeed.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(global::System.Convert.ToString(request.Seed, global::System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty),
+                                    content: __contentSeed,
                                     name: "\"seed\"");
-
                             }
+
                             if (request.StyleType != default)
                             {
 

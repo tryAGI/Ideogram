@@ -199,11 +199,13 @@ namespace Ideogram
                             if (request.FrontAssetIdentifier != default)
                             {
 
+                                var __contentFrontAssetIdentifier = new global::System.Net.Http.StringContent((request.FrontAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentFrontAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.FrontAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentFrontAssetIdentifier,
                                     name: "\"front_asset_identifier\"");
-
                             }
+
                             if (request.FrontImage != default)
                             {
 
@@ -249,11 +251,13 @@ namespace Ideogram
                             if (request.BackAssetIdentifier != default)
                             {
 
+                                var __contentBackAssetIdentifier = new global::System.Net.Http.StringContent((request.BackAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentBackAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.BackAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentBackAssetIdentifier,
                                     name: "\"back_asset_identifier\"");
-
                             }
+
                             if (request.BackImage != default)
                             {
 
@@ -299,11 +303,13 @@ namespace Ideogram
                             if (request.LeftAssetIdentifier != default)
                             {
 
+                                var __contentLeftAssetIdentifier = new global::System.Net.Http.StringContent((request.LeftAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentLeftAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.LeftAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentLeftAssetIdentifier,
                                     name: "\"left_asset_identifier\"");
-
                             }
+
                             if (request.LeftImage != default)
                             {
 
@@ -349,11 +355,13 @@ namespace Ideogram
                             if (request.RightAssetIdentifier != default)
                             {
 
+                                var __contentRightAssetIdentifier = new global::System.Net.Http.StringContent((request.RightAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentRightAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.RightAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentRightAssetIdentifier,
                                     name: "\"right_asset_identifier\"");
-
                             }
+
                             if (request.RightImage != default)
                             {
 
@@ -399,11 +407,13 @@ namespace Ideogram
                             if (request.TopAssetIdentifier != default)
                             {
 
+                                var __contentTopAssetIdentifier = new global::System.Net.Http.StringContent((request.TopAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentTopAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.TopAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentTopAssetIdentifier,
                                     name: "\"top_asset_identifier\"");
-
                             }
+
                             if (request.TopImage != default)
                             {
 
@@ -449,11 +459,13 @@ namespace Ideogram
                             if (request.BottomAssetIdentifier != default)
                             {
 
+                                var __contentBottomAssetIdentifier = new global::System.Net.Http.StringContent((request.BottomAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentBottomAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.BottomAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentBottomAssetIdentifier,
                                     name: "\"bottom_asset_identifier\"");
-
                             }
+
                             if (request.BottomImage != default)
                             {
 
@@ -499,11 +511,13 @@ namespace Ideogram
                             if (request.OutputReferenceAssetIdentifier != default)
                             {
 
+                                var __contentOutputReferenceAssetIdentifier = new global::System.Net.Http.StringContent((request.OutputReferenceAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentOutputReferenceAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.OutputReferenceAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentOutputReferenceAssetIdentifier,
                                     name: "\"output_reference_asset_identifier\"");
-
                             }
+
                             if (request.OutputReferenceImage != default)
                             {
 

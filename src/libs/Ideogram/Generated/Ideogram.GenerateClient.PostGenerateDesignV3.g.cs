@@ -217,12 +217,26 @@ namespace Ideogram
                             }
                             if (request.ColorPalette != default)
                             {
+                                if ((request.ColorPalette).GetValueOrDefault().TryPickColorPaletteWithPresetName(out var __valueColorPalette1))
+                                {
 
-                                __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.ColorPalette.ToString() ?? string.Empty),
-                                    name: "\"color_palette\"");
+                                    var __contentColorPalette1 = new global::System.Net.Http.StringContent((__valueColorPalette1!).ToJson(JsonSerializerContext));
+                                    __contentColorPalette1.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+                                    __httpRequestContent.Add(
+                                        content: __contentColorPalette1,
+                                        name: "\"color_palette\"");
+                                }
+                                else if ((request.ColorPalette).GetValueOrDefault().TryPickColorPaletteWithMembers(out var __valueColorPalette2))
+                                {
 
+                                    var __contentColorPalette2 = new global::System.Net.Http.StringContent((__valueColorPalette2!).ToJson(JsonSerializerContext));
+                                    __contentColorPalette2.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
+                                    __httpRequestContent.Add(
+                                        content: __contentColorPalette2,
+                                        name: "\"color_palette\"");
+                                }
                             }
+
                             if (request.StyleCodes != default)
                             {
 

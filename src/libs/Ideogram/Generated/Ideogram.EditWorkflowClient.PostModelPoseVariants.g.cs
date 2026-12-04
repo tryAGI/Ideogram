@@ -156,11 +156,13 @@ namespace Ideogram
                             if (request.SourceAssetIdentifier != default)
                             {
 
+                                var __contentSourceAssetIdentifier = new global::System.Net.Http.StringContent((request.SourceAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentSourceAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.SourceAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentSourceAssetIdentifier,
                                     name: "\"source_asset_identifier\"");
-
                             }
+
                             if (request.SourceImage != default)
                             {
 
@@ -206,11 +208,13 @@ namespace Ideogram
                             if (request.PoseReferenceAssetIdentifier != default)
                             {
 
+                                var __contentPoseReferenceAssetIdentifier = new global::System.Net.Http.StringContent((request.PoseReferenceAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentPoseReferenceAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.PoseReferenceAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentPoseReferenceAssetIdentifier,
                                     name: "\"pose_reference_asset_identifier\"");
-
                             }
+
                             __httpRequestContent.Add(
                                 content: new global::System.Net.Http.StringContent(request.Instruction ?? string.Empty),
                                 name: "\"instruction\"");
