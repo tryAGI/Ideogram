@@ -156,11 +156,13 @@ namespace Ideogram
                             if (request.SketchAssetIdentifier != default)
                             {
 
+                                var __contentSketchAssetIdentifier = new global::System.Net.Http.StringContent((request.SketchAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentSketchAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.SketchAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentSketchAssetIdentifier,
                                     name: "\"sketch_asset_identifier\"");
-
                             }
+
                             if (request.SketchImage != default)
                             {
 

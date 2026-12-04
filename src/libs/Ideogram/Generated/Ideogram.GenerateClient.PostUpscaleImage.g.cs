@@ -147,8 +147,10 @@ namespace Ideogram
             }
 
                             var __httpRequestContent = new global::System.Net.Http.MultipartFormDataContent();
+                            var __contentImageRequest = new global::System.Net.Http.StringContent((request.ImageRequest!).ToJson(JsonSerializerContext));
+                            __contentImageRequest.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.ImageRequest.ToJson(JsonSerializerContext)),
+                                content: __contentImageRequest,
                                 name: "\"image_request\"");
 
                             var __contentImageFile = new global::System.Net.Http.ByteArrayContent(request.ImageFile ?? global::System.Array.Empty<byte>());
@@ -744,8 +746,10 @@ namespace Ideogram
             }
 
                             var __httpRequestContent = new global::System.Net.Http.MultipartFormDataContent();
+                            var __contentImageRequest = new global::System.Net.Http.StringContent((request.ImageRequest!).ToJson(JsonSerializerContext));
+                            __contentImageRequest.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.ImageRequest.ToJson(JsonSerializerContext)),
+                                content: __contentImageRequest,
                                 name: "\"image_request\"");
 
                             var __contentImageFile = new global::System.Net.Http.StreamContent(imageFile);
@@ -1295,8 +1299,10 @@ namespace Ideogram
             }
 
                             var __httpRequestContent = new global::System.Net.Http.MultipartFormDataContent();
+                            var __contentImageRequest = new global::System.Net.Http.StringContent((request.ImageRequest!).ToJson(JsonSerializerContext));
+                            __contentImageRequest.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                             __httpRequestContent.Add(
-                                content: new global::System.Net.Http.StringContent(request.ImageRequest.ToJson(JsonSerializerContext)),
+                                content: __contentImageRequest,
                                 name: "\"image_request\"");
 
                             var __contentImageFile = new global::System.Net.Http.StreamContent(imageFile);

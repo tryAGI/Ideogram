@@ -168,11 +168,13 @@ namespace Ideogram
                             if (request.PersonAssetIdentifier != default)
                             {
 
+                                var __contentPersonAssetIdentifier = new global::System.Net.Http.StringContent((request.PersonAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentPersonAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.PersonAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentPersonAssetIdentifier,
                                     name: "\"person_asset_identifier\"");
-
                             }
+
                             if (request.PersonImage != default)
                             {
 

@@ -175,11 +175,13 @@ namespace Ideogram
                             if (request.ImageAssetIdentifier != default)
                             {
 
+                                var __contentImageAssetIdentifier = new global::System.Net.Http.StringContent((request.ImageAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentImageAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.ImageAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentImageAssetIdentifier,
                                     name: "\"image_asset_identifier\"");
-
                             }
+
                             if (request.Image != default)
                             {
 
@@ -225,11 +227,13 @@ namespace Ideogram
                             if (request.MaskAssetIdentifier != default)
                             {
 
+                                var __contentMaskAssetIdentifier = new global::System.Net.Http.StringContent((request.MaskAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentMaskAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.MaskAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentMaskAssetIdentifier,
                                     name: "\"mask_asset_identifier\"");
-
                             }
+
                             if (request.Mask != default)
                             {
 

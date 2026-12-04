@@ -223,11 +223,13 @@ namespace Ideogram
                             if (request.CharacterReferenceMaskAssetIdentifier != default)
                             {
 
+                                var __contentCharacterReferenceMaskAssetIdentifier = new global::System.Net.Http.StringContent((request.CharacterReferenceMaskAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentCharacterReferenceMaskAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.CharacterReferenceMaskAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentCharacterReferenceMaskAssetIdentifier,
                                     name: "\"character_reference_mask_asset_identifier\"");
-
                             }
+
                             if (request.CharacterReferenceMask != default)
                             {
 

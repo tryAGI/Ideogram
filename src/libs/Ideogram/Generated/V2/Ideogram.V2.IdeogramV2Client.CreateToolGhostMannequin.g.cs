@@ -443,11 +443,13 @@ namespace Ideogram.V2
                             if (request.OutputReferenceAssetIdentifier != default)
                             {
 
+                                var __contentOutputReferenceAssetIdentifier = new global::System.Net.Http.StringContent((request.OutputReferenceAssetIdentifier!).ToJson(JsonSerializerContext));
+                                __contentOutputReferenceAssetIdentifier.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/json");
                                 __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.OutputReferenceAssetIdentifier.ToJson(JsonSerializerContext)),
+                                    content: __contentOutputReferenceAssetIdentifier,
                                     name: "\"output_reference_asset_identifier\"");
-
                             }
+
                             if (request.OutputReferenceImage != default)
                             {
 
