@@ -1018,6 +1018,66 @@ namespace Ideogram.V2
         /// expire, so this request can stop succeeding after their cache lifetime.
         /// </summary>
         /// <param name="layerizeId"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::Ideogram.V2.ApiException"></exception>
+        public async global::System.Threading.Tasks.Task<long> GetDesignHtmlByLayerizeIdWriteToAsync(
+            string layerizeId,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::Ideogram.V2.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            destination = destination ?? throw new global::System.ArgumentNullException(nameof(destination));
+
+            using var __stream = await GetDesignHtmlByLayerizeIdAsStreamAsync(
+                layerizeId: layerizeId,
+                requestOptions: requestOptions,
+                cancellationToken: cancellationToken
+            ).ConfigureAwait(false);
+
+            long __written = 0;
+            while (true)
+            {
+                var __memory = destination.GetMemory(8192);
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                var __read = await __stream.ReadAsync(__memory, cancellationToken).ConfigureAwait(false);
+#else
+                var __rented = global::System.Buffers.ArrayPool<byte>.Shared.Rent(__memory.Length);
+                int __read;
+                try
+                {
+                    __read = await __stream.ReadAsync(__rented, 0, __memory.Length, cancellationToken).ConfigureAwait(false);
+                    if (__read > 0)
+                    {
+                        new global::System.ReadOnlySpan<byte>(__rented, 0, __read).CopyTo(__memory.Span);
+                    }
+                }
+                finally
+                {
+                    global::System.Buffers.ArrayPool<byte>.Shared.Return(__rented);
+                }
+#endif
+                if (__read == 0)
+                {
+                    break;
+                }
+
+                destination.Advance(__read);
+                __written += __read;
+            }
+
+            return __written;
+        }
+        /// <summary>
+        /// Download Layerize HTML<br/>
+        /// Return a standalone HTML document built from the current editable layers.<br/>
+        /// Images and fonts are embedded in the response. Use `layerize_id` from a<br/>
+        /// completed Layerize result. Uploaded fonts supplied through the API may<br/>
+        /// expire, so this request can stop succeeding after their cache lifetime.
+        /// </summary>
+        /// <param name="layerizeId"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Ideogram.V2.ApiException"></exception>
